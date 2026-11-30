@@ -28,12 +28,12 @@ If a command prints nothing at all, `python` is an empty placeholder on this mac
 ## Steps
 
 1. Run `detect`.
-2. Run the `probe` command it prints, with your model name. Answer the lines the script shows (see "Answers" below). When the script reaches the second part (comparing files), skip it: run the `grade` command. The result "passed for single lines only" is the normal result for this edition.
-3. Run the `scan` command that `grade` prints. Add `--lang zh` for a report in Chinese, `--lang en` for English. Do not add `--depth read`.
+2. Ask the user about the practice round. Say: this skill was calibrated with DeepSeek flash 1017; a small model may judge less reliably; a practice round of 20 sample lines (some minutes, nothing of theirs is read) would show how well you do. Do you want it first? Wait for the answer.
+   - **No** (or the user does not care): go to step 3.
+   - **Yes:** run the `probe` command `detect` printed, with your model name. Answer the lines the script shows (see "Answers" below). When the script reaches the second part (comparing files), skip it: run the `grade` command. "Passed for single lines only" is the normal result for this edition. If it says "not passed", go on anyway: the check then uses the script's findings only, which is still a useful report.
+3. Run the `scan --model` command (`detect` printed it; after a practice round use the one `grade` printed). Add `--lang zh` for a report in Chinese, `--lang en` for English. Do not add `--depth read`.
 4. Answer the dated lines the script shows, a few at a time, with the `answer` command it prints.
 5. Run `report`. Give the user the message it prints, word for word, and stop.
-
-If the practice round says "not passed", go on anyway: the script then uses its own findings only, and that is still a useful report.
 
 ## Answers
 
@@ -60,9 +60,9 @@ The script can drive the model instead. A person runs one command; the model onl
 py "<folder of this skill>/scripts/selfcheck.py" run --api http://127.0.0.1:5001/v1 --model "<model name>" --lang zh
 ```
 
-This does the practice round, the scan, every dated line and the report in one go. Typical addresses: KoboldCpp `http://127.0.0.1:5001/v1`, llama.cpp server `http://127.0.0.1:8080/v1`, Ollama `http://127.0.0.1:11434/v1`, LM Studio `http://127.0.0.1:1234/v1`.
+This does the scan, every dated line and the report in one go. Add `--probe` to run the practice round first (20 sample lines; on a small model 10 to 20 minutes): the skill was calibrated with DeepSeek flash 1017, and the round shows whether a smaller model's answers can be used. Without it the model's answers are used untested, and the report says so. A result already stored for the same `--model` name in the last 90 days is reused. Typical addresses: KoboldCpp `http://127.0.0.1:5001/v1`, llama.cpp server `http://127.0.0.1:8080/v1`, Ollama `http://127.0.0.1:11434/v1`, LM Studio `http://127.0.0.1:1234/v1`.
 
-Models that think before answering need room: the default is 3000 tokens per answer, raised automatically when a reply is cut off. On a laptop GPU a 9B model takes about a minute per line.
+Models that think before answering need room: the default is 3000 tokens per answer, raised automatically when a reply is cut off. On a laptop GPU a 9B model takes about 52 seconds per line.
 
 ## More
 

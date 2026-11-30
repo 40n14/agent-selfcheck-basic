@@ -21,7 +21,9 @@ Start your model behind an OpenAI-style API on this machine, then run one comman
 python scripts/selfcheck.py run --api http://127.0.0.1:5001/v1 --model "<model name>" --lang en
 ```
 
-On Windows use `py` instead of `python`. The script runs a short practice round on sample files, scans your setup, puts each old dated line to the model as a one-word question, and writes `report.md`. The model never sees anything but those lines.
+On Windows use `py` instead of `python`. The script scans your setup, puts each old dated line to the model as a one-word question, and writes `report.md`. The model never sees anything but those lines.
+
+The skill was calibrated with DeepSeek flash 1017. A small model may judge less reliably, so you can test it first by adding `--probe`: a practice round of 20 sample lines (10 to 20 minutes on a small model). It is optional and off by default; the result is stored under the `--model` name and reused for 90 days. Without it the model's answers are used untested, and the report says so.
 
 Common addresses:
 
@@ -40,7 +42,7 @@ Measured: a 9B model answered 20 of 20 practice lines correctly, a 4B fine-tune 
 
 ## The other way: the model runs the commands
 
-If your local model works inside an agent that can run shell commands, install this folder as a skill and ask it to "run a self-check". It follows `SKILL.md`: detect, practice round, scan, judge dated lines, report.
+If your local model works inside an agent that can run shell commands, install this folder as a skill and ask it to "run a self-check". It follows `SKILL.md`: detect, ask you whether to run the practice round, scan, judge dated lines, report.
 
 ## Install
 
